@@ -1,0 +1,13 @@
+---
+- name: Configure Ubuntu server baseline
+  hosts: ubuntu_servers
+  become: true
+
+  tasks:
+    - name: Install required packages
+      ansible.builtin.package:
+        name:
+          - curl
+          - wget
+          - vim
+        state: present
