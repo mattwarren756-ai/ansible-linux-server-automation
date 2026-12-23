@@ -6,8 +6,11 @@
   tasks:
     - name: Install required packages
       ansible.builtin.package:
-        name:
-          - curl
-          - wget
-          - vim
+        name: "{{ packages }}"
         state: present
+    - name: Create a test user
+      ansible.builtin.user:
+        name: labuser
+        state: present
+
+
