@@ -25,3 +25,19 @@
         state: started
         enabled: true
 
+    - name: allow SSH through Firewall
+      community.general.ufw:
+        rule: allow
+        port: '22'
+        proto: tcp
+
+    - name: Deny incoming traffic by default
+      community.general.ufw:
+        direction: incoming
+        policy: deny
+
+    - name: enable UFW firewall
+      community.general.ufw:
+        state: enabled
+
+
