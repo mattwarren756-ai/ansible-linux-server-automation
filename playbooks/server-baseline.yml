@@ -41,3 +41,13 @@
         state: enabled
 
 
+    - name: Display server information
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_facts['hostname'] }}"
+          - "Operating system: {{ ansible_facts['distribution'] }}"
+          - "OS version: {{ ansible_facts['distribution_version'] }}"
+          - "IP address: {{ ansible_facts['default_ipv4']['address'] }}"
+          - "RAM: {{ ansible_facts['memtotal_mb'] }} MB"
+          - "CPU cores: {{ ansible_facts['processor_vcpus'] }}"
+          - "Architecture: {{ ansible_facts['architecture'] }}"
