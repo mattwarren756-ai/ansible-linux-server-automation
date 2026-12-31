@@ -51,3 +51,12 @@
           - "RAM: {{ ansible_facts['memtotal_mb'] }} MB"
           - "CPU cores: {{ ansible_facts['processor_vcpus'] }}"
           - "Architecture: {{ ansible_facts['architecture'] }}"
+
+    - name: Create company directory
+      ansible.builtin.file:
+        path: /opt/company
+        state: directory
+        owner: matt81
+        group: matt81
+        mode: '0755'
+      
